@@ -1,0 +1,7 @@
+/target
+/npm/dist
+/npm/node_modules
+/apple/FastSearchFFI.xcframework
+/.build
+/.swiftpm
+.DS_Store

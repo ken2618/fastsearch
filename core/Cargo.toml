@@ -1,0 +1,21 @@
+[package]
+name = "fastsearch"
+description = "A small, embeddable full-text search engine that behaves the same on every platform."
+keywords = ["search", "full-text", "index", "unicode", "cjk"]
+categories = ["text-processing", "database-implementations"]
+readme = "../README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+caseless.workspace = true
+unicode-normalization.workspace = true
+unicode-script.workspace = true
+unicode-segmentation.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

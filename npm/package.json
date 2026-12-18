@@ -1,0 +1,33 @@
+{
+  "name": "@ken2618/fastsearch",
+  "version": "0.1.0",
+  "description": "A small, embeddable full-text search engine that behaves the same on every platform.",
+  "license": "MIT",
+  "author": "Ken",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ken2618/fastsearch.git",
+    "directory": "npm"
+  },
+  "keywords": ["search", "full-text", "index", "webassembly", "cjk"],
+  "type": "module",
+  "main": "./dist/fastsearch.js",
+  "types": "./dist/fastsearch.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/fastsearch.d.ts",
+      "default": "./dist/fastsearch.js"
+    },
+    "./fastsearch_bg.wasm": "./dist/fastsearch_bg.wasm"
+  },
+  "files": ["dist"],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test test/cases.test.mjs",
+    "prepublishOnly": "npm test"
+  }
+}

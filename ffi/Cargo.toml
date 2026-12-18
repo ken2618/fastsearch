@@ -1,0 +1,22 @@
+[package]
+name = "fastsearch-ffi"
+description = "UniFFI bridge for fastsearch, used by the FastSearch Swift package."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[lib]
+name = "fastsearch_ffi"
+crate-type = ["staticlib", "cdylib", "lib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+
+[dependencies]
+fastsearch.workspace = true
+uniffi = { version = "0.33.0", features = ["cli"] }

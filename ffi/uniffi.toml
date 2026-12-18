@@ -1,0 +1,5 @@
+[bindings.swift]
+module_name = "FastSearch"
+ffi_module_name = "FastSearchFFI"
+ffi_module_filename = "FastSearchFFI"
+generate_immutable_records = true

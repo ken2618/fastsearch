@@ -1,0 +1,21 @@
+[package]
+name = "fastsearch-wasm"
+description = "WebAssembly wrapper for fastsearch, published to npm as @ken2618/fastsearch."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+fastsearch.workspace = true
+js-sys = "0.3.107"
+serde.workspace = true
+serde-wasm-bindgen = "0.6.5"
+serde_bytes = "0.11.19"
+wasm-bindgen = "=0.2.130"

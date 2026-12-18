@@ -1,0 +1,394 @@
+{
+  "format": 1,
+  "engine": [
+    {
+      "name": "valid config opens ready",
+      "config": {
+        "fields": [
+          {
+            "name": "title",
+            "weight": 2
+          },
+          {
+            "name": "body",
+            "weight": 1
+          }
+        ]
+      },
+      "stored": [],
+      "open": {
+        "status": "ready"
+      },
+      "calls": []
+    },
+    {
+      "name": "typo tolerance off opens ready",
+      "config": {
+        "fields": [
+          {
+            "name": "title",
+            "weight": 2
+          },
+          {
+            "name": "body",
+            "weight": 1
+          }
+        ],
+        "typo_tolerance": "off"
+      },
+      "stored": [],
+      "open": {
+        "status": "ready"
+      },
+      "calls": []
+    },
+    {
+      "name": "no fields",
+      "config": {
+        "fields": []
+      },
+      "stored": [],
+      "open": {
+        "error": "invalid_config"
+      },
+      "calls": []
+    },
+    {
+      "name": "empty field name",
+      "config": {
+        "fields": [
+          {
+            "name": "",
+            "weight": 1
+          }
+        ]
+      },
+      "stored": [],
+      "open": {
+        "error": "invalid_config"
+      },
+      "calls": []
+    },
+    {
+      "name": "duplicate field names",
+      "config": {
+        "fields": [
+          {
+            "name": "body",
+            "weight": 1
+          },
+          {
+            "name": "body",
+            "weight": 2
+          }
+        ]
+      },
+      "stored": [],
+      "open": {
+        "error": "invalid_config"
+      },
+      "calls": []
+    },
+    {
+      "name": "zero weight",
+      "config": {
+        "fields": [
+          {
+            "name": "body",
+            "weight": 0
+          }
+        ]
+      },
+      "stored": [],
+      "open": {
+        "error": "invalid_config"
+      },
+      "calls": []
+    },
+    {
+      "name": "negative weight",
+      "config": {
+        "fields": [
+          {
+            "name": "body",
+            "weight": -1
+          }
+        ]
+      },
+      "stored": [],
+      "open": {
+        "error": "invalid_config"
+      },
+      "calls": []
+    },
+    {
+      "name": "loading stored data is not available yet",
+      "config": {
+        "fields": [
+          {
+            "name": "title",
+            "weight": 2
+          },
+          {
+            "name": "body",
+            "weight": 1
+          }
+        ]
+      },
+      "stored": [
+        {
+          "name": "segment-1",
+          "bytes": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "open": {
+        "error": "not_available"
+      },
+      "calls": []
+    },
+    {
+      "name": "index calls are not available yet",
+      "config": {
+        "fields": [
+          {
+            "name": "title",
+            "weight": 2
+          },
+          {
+            "name": "body",
+            "weight": 1
+          }
+        ]
+      },
+      "stored": [],
+      "open": {
+        "status": "ready"
+      },
+      "calls": [
+        {
+          "method": "put",
+          "document": {
+            "id": "a",
+            "version": "1",
+            "fields": {
+              "title": "Hello",
+              "body": "World"
+            }
+          },
+          "expect": {
+            "error": "not_available"
+          }
+        },
+        {
+          "method": "put",
+          "document": {
+            "id": "b",
+            "version": "1",
+            "fields": {}
+          },
+          "expect": {
+            "error": "not_available"
+          }
+        },
+        {
+          "method": "delete",
+          "id": "a",
+          "expect": {
+            "error": "not_available"
+          }
+        },
+        {
+          "method": "batch",
+          "operations": [
+            {
+              "put": {
+                "id": "a",
+                "version": "1",
+                "fields": {
+                  "title": "Hello",
+                  "body": "World"
+                }
+              }
+            },
+            {
+              "delete": "b"
+            }
+          ],
+          "expect": {
+            "error": "not_available"
+          }
+        },
+        {
+          "method": "batch",
+          "operations": [],
+          "expect": {
+            "error": "not_available"
+          }
+        },
+        {
+          "method": "clear",
+          "expect": {
+            "error": "not_available"
+          }
+        },
+        {
+          "method": "commit",
+          "expect": {
+            "error": "not_available"
+          }
+        },
+        {
+          "method": "search",
+          "query": "hello",
+          "options": {
+            "limit": 10,
+            "offset": 0
+          },
+          "expect": {
+            "error": "not_available"
+          }
+        },
+        {
+          "method": "search",
+          "query": "hello",
+          "expect": {
+            "error": "not_available"
+          }
+        },
+        {
+          "method": "highlight",
+          "query": "hello",
+          "fields": {
+            "title": "Hello"
+          },
+          "options": {
+            "snippet_length": 80
+          },
+          "expect": {
+            "error": "not_available"
+          }
+        },
+        {
+          "method": "highlight",
+          "query": "hello",
+          "fields": {
+            "title": "Hello"
+          },
+          "expect": {
+            "error": "not_available"
+          }
+        },
+        {
+          "method": "versions",
+          "expect": {
+            "error": "not_available"
+          }
+        }
+      ]
+    },
+    {
+      "name": "documents are checked against the config",
+      "config": {
+        "fields": [
+          {
+            "name": "title",
+            "weight": 2
+          },
+          {
+            "name": "body",
+            "weight": 1
+          }
+        ]
+      },
+      "stored": [],
+      "open": {
+        "status": "ready"
+      },
+      "calls": [
+        {
+          "method": "put",
+          "document": {
+            "id": "",
+            "version": "1",
+            "fields": {}
+          },
+          "expect": {
+            "error": "invalid_document"
+          }
+        },
+        {
+          "method": "put",
+          "document": {
+            "id": "a",
+            "version": "1",
+            "fields": {
+              "summary": "x"
+            }
+          },
+          "expect": {
+            "error": "invalid_document"
+          }
+        },
+        {
+          "method": "delete",
+          "id": "",
+          "expect": {
+            "error": "invalid_document"
+          }
+        },
+        {
+          "method": "batch",
+          "operations": [
+            {
+              "put": {
+                "id": "a",
+                "version": "1",
+                "fields": {
+                  "title": "Hello",
+                  "body": "World"
+                }
+              }
+            },
+            {
+              "put": {
+                "id": "c",
+                "version": "1",
+                "fields": {
+                  "summary": "x"
+                }
+              }
+            }
+          ],
+          "expect": {
+            "error": "invalid_document"
+          }
+        },
+        {
+          "method": "batch",
+          "operations": [
+            {
+              "delete": ""
+            }
+          ],
+          "expect": {
+            "error": "invalid_document"
+          }
+        },
+        {
+          "method": "highlight",
+          "query": "hello",
+          "fields": {
+            "summary": "x"
+          },
+          "expect": {
+            "error": "invalid_document"
+          }
+        }
+      ]
+    }
+  ]
+}
